@@ -32,9 +32,9 @@ cat > "${PROJECT_DIR}/${FRAMEWORK_NAME}.Binding.csproj" << CSPROJ
 <Project Sdk="Microsoft.NET.Sdk">
 
   <PropertyGroup>
-    <TargetFrameworks>net9.0-ios</TargetFrameworks>
+    <TargetFrameworks>net10.0-ios</TargetFrameworks>
     <!-- Uncomment additional platforms as needed:
-    <TargetFrameworks>net9.0-ios;net9.0-maccatalyst</TargetFrameworks>
+    <TargetFrameworks>net10.0-ios;net10.0-maccatalyst</TargetFrameworks>
     -->
     <Nullable>enable</Nullable>
     <ImplicitUsings>true</ImplicitUsings>

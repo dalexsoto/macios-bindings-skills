@@ -188,7 +188,7 @@ string Description { get; }
 When xcframeworks include both `ios-arm64` and `ios-arm64_x86_64-maccatalyst` slices, target both:
 
 ```xml
-<TargetFrameworks>net9.0-ios;net9.0-maccatalyst</TargetFrameworks>
+<TargetFrameworks>net10.0-ios;net10.0-maccatalyst</TargetFrameworks>
 ```
 
 The consuming app project needs its own `<NativeReference>` entries pointing to the xcframeworks — native references from binding project references don't automatically flow to the app at link time.

@@ -62,7 +62,7 @@ The AI will generate:
 
 ## Requirements
 
-- [.NET 9+](https://dotnet.microsoft.com/download) with iOS and Mac Catalyst workloads
+- [.NET 10](https://dotnet.microsoft.com/download) with iOS and Mac Catalyst workloads
 - Xcode (matching your .NET workload version)
 - Python 3 (for analysis scripts)
 

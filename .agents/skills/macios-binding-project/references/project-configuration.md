@@ -22,7 +22,7 @@ Minimal binding project `.csproj`:
 ```xml
 <Project Sdk="Microsoft.NET.Sdk">
   <PropertyGroup>
-    <TargetFrameworks>net9.0-ios</TargetFrameworks>
+    <TargetFrameworks>net10.0-ios</TargetFrameworks>
     <Nullable>enable</Nullable>
     <ImplicitUsings>true</ImplicitUsings>
     <IsBindingProject>true</IsBindingProject>
@@ -53,16 +53,16 @@ Minimal binding project `.csproj`:
 
 ```xml
 <!-- iOS only -->
-<TargetFrameworks>net9.0-ios</TargetFrameworks>
+<TargetFrameworks>net10.0-ios</TargetFrameworks>
 
 <!-- iOS + Mac Catalyst -->
-<TargetFrameworks>net9.0-ios;net9.0-maccatalyst</TargetFrameworks>
+<TargetFrameworks>net10.0-ios;net10.0-maccatalyst</TargetFrameworks>
 
 <!-- All Apple platforms -->
-<TargetFrameworks>net9.0-ios;net9.0-maccatalyst;net9.0-macos;net9.0-tvos</TargetFrameworks>
+<TargetFrameworks>net10.0-ios;net10.0-maccatalyst;net10.0-macos;net10.0-tvos</TargetFrameworks>
 ```
 
-Use `net9.0-*` (or the current .NET version). Each target framework must have a corresponding slice in the xcframework.
+Use `net10.0-*` (or the current .NET version). Each target framework must have a corresponding slice in the xcframework.
 
 ---
 

@@ -232,7 +232,7 @@ MySdk/
 Binding projects should target both iOS and Mac Catalyst:
 
 ```xml
-<TargetFrameworks>net9.0-ios;net9.0-maccatalyst;net10.0-ios;net10.0-maccatalyst</TargetFrameworks>
+<TargetFrameworks>net10.0-ios;net10.0-maccatalyst</TargetFrameworks>
 ```
 
 The test app targets one platform:
@@ -247,7 +247,7 @@ The test app targets one platform:
 
 Choose the target framework matching your installed .NET workloads and Xcode version:
 - Xcode 26+: requires `net10.0-*` workloads
-- Xcode 15/16: use `net9.0-*` workloads
+- Xcode 15/16: use `net9.0-*` workloads (legacy)
 
 ## Mac Catalyst App Template (SceneDelegate pattern)
 

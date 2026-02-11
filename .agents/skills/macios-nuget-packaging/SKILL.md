@@ -72,18 +72,18 @@ Target both iOS and Mac Catalyst:
 
 ```xml
 <PropertyGroup>
-  <TargetFrameworks>net9.0-ios;net9.0-maccatalyst</TargetFrameworks>
-  <!-- Or include net10.0 for Xcode 26+ support -->
-  <TargetFrameworks>net9.0-ios;net9.0-maccatalyst;net10.0-ios;net10.0-maccatalyst</TargetFrameworks>
+  <TargetFrameworks>net10.0-ios;net10.0-maccatalyst</TargetFrameworks>
+  <!-- Or include net9.0 for backward compatibility -->
+  <TargetFrameworks>net10.0-ios;net10.0-maccatalyst;net9.0-ios;net9.0-maccatalyst</TargetFrameworks>
 </PropertyGroup>
 ```
 
 The NuGet will contain platform-specific assemblies under:
 ```
 lib/
-├── net9.0-ios/
+├── net10.0-ios/
 │   └── MyFramework.Binding.dll
-├── net9.0-maccatalyst/
+├── net10.0-maccatalyst/
 │   └── MyFramework.Binding.dll
 ├── net10.0-ios/
 │   └── MyFramework.Binding.dll
@@ -111,7 +111,7 @@ unzip -l MyFramework.Binding/bin/Release/MyCompany.MyFramework.iOS.1.0.0.nupkg
 ```
 
 Verify the package contains:
-- `lib/net9.0-ios/MyFramework.Binding.dll` (and maccatalyst)
+- `lib/net10.0-ios/MyFramework.Binding.dll` (and maccatalyst)
 - Native framework files (if embedding)
 - Package metadata files
 
@@ -134,7 +134,7 @@ dotnet nuget push *.nupkg \
 ```xml
 <Project Sdk="Microsoft.NET.Sdk">
   <PropertyGroup>
-    <TargetFrameworks>net9.0-ios;net9.0-maccatalyst</TargetFrameworks>
+    <TargetFrameworks>net10.0-ios;net10.0-maccatalyst</TargetFrameworks>
     <Nullable>enable</Nullable>
     <ImplicitUsings>true</ImplicitUsings>
     <IsBindingProject>true</IsBindingProject>
@@ -216,7 +216,7 @@ Create a meta-package that pulls in all framework NuGets:
 <!-- MyCompany.SDK.iOS.csproj -->
 <Project Sdk="Microsoft.NET.Sdk">
   <PropertyGroup>
-    <TargetFrameworks>net9.0-ios;net9.0-maccatalyst</TargetFrameworks>
+    <TargetFrameworks>net10.0-ios;net10.0-maccatalyst</TargetFrameworks>
     <PackageId>MyCompany.SDK.iOS</PackageId>
     <PackageVersion>1.0.0</PackageVersion>
     <Description>Complete SDK — includes Core, Login, Share, and Gaming</Description>
@@ -285,7 +285,7 @@ manager.Configure(new MyConfiguration("app-id", "app-secret"));
 
 ## Requirements
 
-- .NET 9.0+ (iOS / Mac Catalyst)
+- .NET 10.0+ (iOS / Mac Catalyst)
 - iOS 15.0+ / macOS 12.0+
 
 ## Native SDK Version
@@ -313,7 +313,7 @@ jobs:
     - name: Setup .NET
       uses: actions/setup-dotnet@v4
       with:
-        dotnet-version: '9.0.x'
+        dotnet-version: '10.0.x'
 
     - name: Install workloads
       run: |
